@@ -10,6 +10,7 @@ export interface FeedEntry {
   // Optional metadata (furniture usually has these; objet/painting may not):
   year?: string;
   size?: string; // 'Ø 74 - 76 cm  /  H 76 cm'
+  material?: string; // 'Epoxy resin, ceramic tile, ash wood'
   price?: string; // '₩ 1,500,000'
   status?: PieceStatus;
   gallery?: string[]; // additional images for detail page

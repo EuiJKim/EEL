@@ -127,7 +127,22 @@ export default async function ProductsPage({
     { id: 9977, product_id: 'painting-7', url: '/products/painting-7/1.jpg', sort_order: 0 },
     { id: 9978, product_id: 'painting-8', url: '/products/painting-8/1.jpg', sort_order: 0 },
   ];
-  const patchedImages = [...otherImages, ...tableFirstImages, ...tableSecondImages, ...acrylicImages, ...cabinetBlackImages, ...tileTableImages, ...whiteTableImages, ...deepGreenImages, ...blackTableImages, ...objectImages, ...paintingImages];
+  const redBrownTileTableImages = [
+    { id: 9980, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/1.jpg', sort_order: 0 }, // thumbnail
+    { id: 9981, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/1.jpg', sort_order: 1 },
+    { id: 9982, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/2.jpg', sort_order: 2 },
+    { id: 9983, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/3.jpg', sort_order: 3 },
+    { id: 9984, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/4.jpg', sort_order: 4 },
+    { id: 9985, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/5.jpg', sort_order: 5 },
+    { id: 9986, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/6.jpg', sort_order: 6 },
+    { id: 9987, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/7.jpg', sort_order: 7 },
+    { id: 9988, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/8.jpg', sort_order: 8 },
+    { id: 9989, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/9.jpg', sort_order: 9 },
+    { id: 9990, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/10.jpg', sort_order: 10 },
+    { id: 9991, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/11.jpg', sort_order: 11 },
+    { id: 9992, product_id: 'red-brown-tile-table', url: '/products/red-brown-tile-table/12.jpg', sort_order: 12 },
+  ];
+  const patchedImages = [...otherImages, ...tableFirstImages, ...tableSecondImages, ...acrylicImages, ...cabinetBlackImages, ...tileTableImages, ...whiteTableImages, ...deepGreenImages, ...blackTableImages, ...redBrownTileTableImages, ...objectImages, ...paintingImages];
 
   // Hardcoded extra products (not in DB)
   const extraProducts = [
@@ -135,6 +150,7 @@ export default async function ProductsPage({
     { id: 'white-table',       index: 6, name: 'White Resin Coffee Table', subtitle: '', description: '', glow: '', accent: '', gradient: '' },
     { id: 'deep-green-table',  index: 7, name: 'Deep Green Resin Table',   subtitle: '', description: '', glow: '', accent: '', gradient: '' },
     { id: 'black-table',       index: 8, name: 'Black Coated Table',       subtitle: '', description: '', glow: '', accent: '', gradient: '' },
+    { id: 'red-brown-tile-table', index: 9, name: 'Red Brown Tile Table', subtitle: '', description: '', glow: '', accent: '', gradient: '' },
     { id: 'object-1', index: 1, name: '', subtitle: '', description: '', glow: '', accent: '', gradient: '' },
     { id: 'object-2', index: 2, name: '', subtitle: '', description: '', glow: '', accent: '', gradient: '' },
     { id: 'object-3', index: 3, name: '', subtitle: '', description: '', glow: '', accent: '', gradient: '' },
@@ -199,6 +215,9 @@ export default async function ProductsPage({
     { id: 9071, product_id: 'black-table',      label: 'Size',   value: 'W 80 cm  /  D 80 cm  /  H 44 cm', sort_order: 0 },
     { id: 9072, product_id: 'black-table',      label: 'Price',  value: '₩ 1,220,000',                     sort_order: 1 },
     { id: 9073, product_id: 'black-table',      label: 'Status', value: 'SOLD OUT',                        sort_order: 2 },
+    { id: 9081, product_id: 'red-brown-tile-table', label: 'Size',   value: 'W 98.3 cm  /  D 68.3 cm  /  H 40.5 cm', sort_order: 0 },
+    { id: 9082, product_id: 'red-brown-tile-table', label: 'Price',  value: '₩ 2,100,000',                          sort_order: 1 },
+    { id: 9083, product_id: 'red-brown-tile-table', label: 'Status', value: 'Available',                            sort_order: 2 },
   ];
 
   return (

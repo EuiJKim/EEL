@@ -9,15 +9,41 @@ import type { FeedEntry } from '@/types/journal';
 export const JOURNAL_ENTRIES: FeedEntry[] = [
   // ── FURNITURE ──────────────────────────────────────────────
   {
+    id: 'red-brown-tile-table',
+    category: 'furniture',
+    title: 'Red Brown Tile Table',
+    image: '/products/red-brown-tile-table/1.jpg',
+    year: '2026',
+    size: 'W 98.3 cm  /  D 68.3 cm  /  H 40.5 cm',
+    material: 'Ceramic Tile  /  Ash Wood',
+    price: '₩ 2,100,000',
+    status: 'available',
+    featured: true,
+    gallery: [
+      '/products/red-brown-tile-table/1.jpg',
+      '/products/red-brown-tile-table/2.jpg',
+      '/products/red-brown-tile-table/3.jpg',
+      '/products/red-brown-tile-table/4.jpg',
+      '/products/red-brown-tile-table/5.jpg',
+      '/products/red-brown-tile-table/6.jpg',
+      '/products/red-brown-tile-table/7.jpg',
+      '/products/red-brown-tile-table/8.jpg',
+      '/products/red-brown-tile-table/9.jpg',
+      '/products/red-brown-tile-table/10.jpg',
+      '/products/red-brown-tile-table/11.jpg',
+      '/products/red-brown-tile-table/12.jpg',
+    ],
+  },
+  {
     id: 'black-purple-table',
     category: 'furniture',
     title: 'Black & Deep Purple Resin Side Table',
     image: '/products/black-purple-table/6.jpg',
     year: '2026',
     size: 'Ø 36 cm  /  H 49.5 cm',
+    material: 'Resin  /  Ash Wood',
     price: '₩ 1,500,000',
     status: 'available',
-    featured: true,
     cardImagePosition: 'center 97%',
     gallery: [
       '/products/black-purple-table/1.jpg',
@@ -40,6 +66,7 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/table-first/1.jpg',
     year: '2025',
     size: 'Ø 74 - 76 cm  /  H 76 cm',
+    material: 'Resin  /  Stainless Steel',
     price: '₩ 1,500,000',
     status: 'sold_out',
     gallery: [
@@ -56,6 +83,7 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/cabinet-black/1.jpg',
     year: '2026',
     size: 'Ø 73 - 77 cm  /  H 72 cm',
+    material: 'Resin  /  Black Titanium',
     price: '₩ 1,800,000',
     status: 'sold_out',
     gallery: [
@@ -75,6 +103,7 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/black-table/blacktable1.jpg',
     year: '2026',
     size: 'W 80 cm  /  D 80 cm  /  H 44 cm',
+    material: 'MDF  /  Urethane Coating',
     price: '₩ 1,220,000',
     status: 'sold_out',
     gallery: [
@@ -92,6 +121,7 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/tile-table/1.jpg',
     year: '2026',
     size: 'W 92.5 cm  /  D 64.5 cm  /  H 35.3 cm',
+    material: 'Ceramic Tile  /  Oak Wood',
     price: '₩ 750,000',
     status: 'sold_out',
     gallery: [
@@ -108,6 +138,7 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/deep-green-table/deepgreen1.jpg',
     year: '2026',
     size: 'Ø 38 - 48 cm  /  H 54.5 cm',
+    material: 'Resin  /  Walnut Wood',
     price: '₩ 410,000',
     status: 'sold_out',
     gallery: [
@@ -129,6 +160,7 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/white-table/1.jpg',
     year: '2026',
     size: 'Ø 48 - 54 cm  /  H 41.8 cm',
+    material: 'Resin  /  Steel',
     price: '₩ 350,000',
     status: 'available',
     gallery: [
@@ -145,6 +177,7 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/acrylic-blue-leg/1.jpg',
     year: '2026',
     size: 'W 38 cm  /  D 40 cm  /  H 52 cm',
+    material: 'Acrylic  /  Walnut Wood',
     price: '₩ 200,000',
     status: 'available',
     cardImagePosition: 'center bottom',
@@ -162,8 +195,10 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     image: '/products/table-second/1.jpg',
     year: '2026',
     size: 'W 76 cm  /  D 42 cm  /  H 46 cm',
+    material: 'Resin  /  Birch Wood',
     price: '₩ 700,000',
     status: 'sold_out',
+    cardImagePosition: 'center 75%',
     gallery: [
       '/products/table-second/1.jpg',
       '/products/table-second/2.jpg',

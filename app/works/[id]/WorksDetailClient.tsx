@@ -27,8 +27,8 @@ const CATEGORY_LABEL = {
 };
 
 const SPEC_LABEL = {
-  en: { size: 'Size', price: 'Price' },
-  ko: { size: '사이즈', price: '가격' },
+  en: { size: 'Size', material: 'Material', price: 'Price' },
+  ko: { size: '사이즈', material: '재료', price: '가격' },
 };
 
 const COMMISSION_LABEL = {
@@ -39,7 +39,7 @@ const COMMISSION_LABEL = {
 export default function WorksDetailClient({ entry }: { entry: FeedEntry }) {
   const { lang } = useLanguage();
   const gallery = entry.gallery?.length ? entry.gallery : [entry.image];
-  const hasSpec = entry.size || entry.price;
+  const hasSpec = entry.size || entry.material || entry.price;
   const featuredIn = projectsFeaturing(entry.id);
 
   return (
@@ -115,25 +115,43 @@ export default function WorksDetailClient({ entry }: { entry: FeedEntry }) {
           {hasSpec && (
             <dl className="space-y-2 mb-7">
               {entry.size && (
-                <div className="flex items-baseline gap-3">
+                <div className="flex items-baseline gap-0.5 md:gap-3">
                   <dt
-                    className="text-[13px] tracking-[0.2em] uppercase text-[#b8c2b5] min-w-[48px]"
+                    className="text-[13px] md:text-[15px] tracking-[0.2em] uppercase text-[#dce2d8] w-[84px] md:w-[100px] shrink-0"
                     style={{ fontFamily: "var(--font-staatliches), sans-serif" }}
                   >
                     {SPEC_LABEL[lang].size}
                   </dt>
-                  <dd className="text-[15px] text-[#c0c5c2] tracking-[0.02em]">{entry.size}</dd>
+                  <dd className="text-[13px] md:text-[15px] text-[#c0c5c2] tracking-[0.02em]">
+                    {entry.size.split('  /  ').map((part, i, arr) => (
+                      <span key={i} className="whitespace-nowrap">
+                        {part}
+                        {i < arr.length - 1 ? ' / ' : ''}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )}
+              {entry.material && (
+                <div className="flex items-baseline gap-0.5 md:gap-3">
+                  <dt
+                    className="text-[13px] md:text-[15px] tracking-[0.2em] uppercase text-[#dce2d8] w-[84px] md:w-[100px] shrink-0"
+                    style={{ fontFamily: "var(--font-staatliches), sans-serif" }}
+                  >
+                    {SPEC_LABEL[lang].material}
+                  </dt>
+                  <dd className="text-[13px] md:text-[15px] text-[#c0c5c2] tracking-[0.02em]">{entry.material}</dd>
                 </div>
               )}
               {entry.price && entry.status !== 'sold_out' && (
-                <div className="flex items-baseline gap-3">
+                <div className="flex items-baseline gap-0.5 md:gap-3">
                   <dt
-                    className="text-[13px] tracking-[0.2em] uppercase text-[#b8c2b5] min-w-[48px]"
+                    className="text-[13px] md:text-[15px] tracking-[0.2em] uppercase text-[#dce2d8] w-[84px] md:w-[100px] shrink-0"
                     style={{ fontFamily: "var(--font-staatliches), sans-serif" }}
                   >
                     {SPEC_LABEL[lang].price}
                   </dt>
-                  <dd className="text-[15px] text-[#e8ebe8]">{entry.price}</dd>
+                  <dd className="text-[13px] md:text-[15px] text-[#e8ebe8]">{entry.price}</dd>
                 </div>
               )}
             </dl>
