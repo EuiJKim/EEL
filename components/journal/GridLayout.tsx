@@ -24,9 +24,9 @@ export default function GridLayout({ category = 'all', availableOnly = false }: 
   if (availableOnly) {
     entries = entries.filter((e) => e.status === 'available');
   }
-  // Furniture pieces lead the feed as equal-weight duo rows (two per row)
-  // instead of a hero card or the large+small rhythm used further down.
-  const leadingDuoRows = category === 'all' || category === 'furniture' ? 4 : 0;
+  // The whole feed runs as equal-weight duo rows (two per row on desktop),
+  // with no hero card or large+small rhythm.
+  const leadingDuoRows = Math.ceil(entries.length / 2);
   const layout = buildSpreads(entries, leadingDuoRows);
 
   return (
@@ -76,7 +76,7 @@ export default function GridLayout({ category = 'all', availableOnly = false }: 
         </div>
       </div>
 
-      {/* Editorial spreads: hero + rhythm rows */}
+      {/* Two-up rows (a hero only appears if an entry is flagged `featured`) */}
       {entries.length === 0 ? (
         <div className="px-6 md:px-10 py-16 text-center text-[#8a9488] text-sm">
           현재 구매 가능한 작품이 없습니다. Commission으로 의뢰해주세요.

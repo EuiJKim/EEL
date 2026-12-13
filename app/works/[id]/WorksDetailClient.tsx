@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useLanguage } from '@/lib/language-context';
@@ -35,6 +36,26 @@ const COMMISSION_LABEL = {
   en: 'Commission a similar piece →',
   ko: '커스텀 주문하기 →',
 };
+
+/** Renders 'A  /  B  /  C' so lines only break between segments, never inside one.
+ *  A trailing note such as '(Legs 40 cm)' drops to its own line below `lg`. */
+function SpecSegments({ value }: { value: string }) {
+  const [, main, note] = value.match(/^(.*?)(?: (\([^)]*\)))?$/) ?? [null, value, undefined];
+  return (
+    <>
+      {main.split('  /  ').map((part, i, arr) => (
+        <Fragment key={i}>
+          <span className="whitespace-nowrap">
+            {part}
+            {i < arr.length - 1 ? ' /' : ''}
+          </span>
+          {i < arr.length - 1 ? ' ' : ''}
+        </Fragment>
+      ))}
+      {note && <span className="block lg:inline whitespace-nowrap"> {note}</span>}
+    </>
+  );
+}
 
 export default function WorksDetailClient({ entry }: { entry: FeedEntry }) {
   const { lang } = useLanguage();
@@ -110,10 +131,11 @@ export default function WorksDetailClient({ entry }: { entry: FeedEntry }) {
             {entry.title}
           </h1>
 
-          <div className="md:flex-1 md:min-h-0 md:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {/* Specs */}
+          {/* Specs — outside the scrollable region for the same reason as the
+              title: on laptop widths each row stays on one line and may run
+              past the column into the empty space beside the gallery. */}
           {hasSpec && (
-            <dl className="space-y-2 mb-7">
+            <dl className="space-y-2 mb-7 lg:whitespace-nowrap">
               {entry.size && (
                 <div className="flex items-baseline gap-0.5 md:gap-3">
                   <dt
@@ -123,12 +145,7 @@ export default function WorksDetailClient({ entry }: { entry: FeedEntry }) {
                     {SPEC_LABEL[lang].size}
                   </dt>
                   <dd className="text-[13px] md:text-[15px] text-[#c0c5c2] tracking-[0.02em]">
-                    {entry.size.split('  /  ').map((part, i, arr) => (
-                      <span key={i} className="whitespace-nowrap">
-                        {part}
-                        {i < arr.length - 1 ? ' / ' : ''}
-                      </span>
-                    ))}
+                    <SpecSegments value={entry.size} />
                   </dd>
                 </div>
               )}
@@ -140,7 +157,9 @@ export default function WorksDetailClient({ entry }: { entry: FeedEntry }) {
                   >
                     {SPEC_LABEL[lang].material}
                   </dt>
-                  <dd className="text-[13px] md:text-[15px] text-[#c0c5c2] tracking-[0.02em]">{entry.material}</dd>
+                  <dd className="text-[13px] md:text-[15px] text-[#c0c5c2] tracking-[0.02em]">
+                    <SpecSegments value={entry.material} />
+                  </dd>
                 </div>
               )}
               {entry.price && entry.status !== 'sold_out' && (
@@ -157,6 +176,7 @@ export default function WorksDetailClient({ entry }: { entry: FeedEntry }) {
             </dl>
           )}
 
+          <div className="md:flex-1 md:min-h-0 md:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* CTAs */}
           <div className="flex flex-col gap-3">
             {entry.category === 'furniture' ? (

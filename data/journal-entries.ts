@@ -9,6 +9,30 @@ import type { FeedEntry } from '@/types/journal';
 export const JOURNAL_ENTRIES: FeedEntry[] = [
   // ── FURNITURE ──────────────────────────────────────────────
   {
+    id: 'mint-book-cabinet',
+    category: 'furniture',
+    title: 'Mint Book Cabinet',
+    image: '/products/mint-book-cabinet/1.jpg',
+    year: '2026',
+    size: 'W 27 cm  /  D 22.5 cm  /  H 133 cm (Legs 40 cm)',
+    material: 'Birch Plywood  /  Resin  /  Black Metal Legs',
+    price: '₩ 770,000',
+    status: 'available',
+    gallery: [
+      '/products/mint-book-cabinet/1.jpg',
+      '/products/mint-book-cabinet/2.jpg',
+      '/products/mint-book-cabinet/3.jpg',
+      '/products/mint-book-cabinet/4.jpg',
+      '/products/mint-book-cabinet/5.jpg',
+      '/products/mint-book-cabinet/6.jpg',
+      '/products/mint-book-cabinet/7.jpg',
+      '/products/mint-book-cabinet/8.jpg',
+      '/products/mint-book-cabinet/9.jpg',
+      '/products/mint-book-cabinet/10.jpg',
+      '/products/mint-book-cabinet/11.jpg',
+    ],
+  },
+  {
     id: 'red-brown-tile-table',
     category: 'furniture',
     title: 'Red Brown Tile Table',
@@ -18,7 +42,6 @@ export const JOURNAL_ENTRIES: FeedEntry[] = [
     material: 'Ceramic Tile  /  Ash Wood',
     price: '₩ 2,100,000',
     status: 'available',
-    featured: true,
     gallery: [
       '/products/red-brown-tile-table/1.jpg',
       '/products/red-brown-tile-table/2.jpg',
