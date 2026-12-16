@@ -7,6 +7,25 @@ import type { Project } from '@/types/project';
  */
 export const PROJECTS: Project[] = [
   {
+    id: 'ive-exhibition-2026',
+    title: { en: 'IVE Exhibition', ko: 'IVE Exhibition' },
+    client: 'IVE',
+    year: '2026',
+    talent: 'Jang Won Young',
+    role: [{ en: 'Set Design', ko: '세트 디자인' }],
+    cover: '/ive-exhibition-2026/2.jpg',
+    coverBelow: true,
+    summary: {
+      en: 'Set design for the 2026 IVE exhibition shoot.',
+      ko: '2026 IVE 전시 촬영 세트 디자인.',
+    },
+    photos: [
+      '/ive-exhibition-2026/1.jpg',
+      '/ive-exhibition-2026/3.jpg',
+      '/ive-exhibition-2026/4.jpg',
+    ],
+  },
+  {
     id: 'w-magazine-2026',
     title: { en: 'W Magazine Digital Cover', ko: 'W 매거진 디지털 커버' },
     client: 'W Magazine',

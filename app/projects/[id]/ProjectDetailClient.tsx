@@ -19,6 +19,40 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
     .map((id) => JOURNAL_ENTRIES.find((e) => e.id === id))
     .filter((e): e is NonNullable<typeof e> => Boolean(e));
 
+  // Hero cover (natural ratio, no crop)
+  const hero = (
+    <div className={`px-6 md:px-14 ${project.coverBelow ? 'pb-16' : 'mb-3 md:mb-4'}`}>
+      <Image
+        src={project.cover}
+        alt={project.title[lang]}
+        width={2400}
+        height={1600}
+        priority={!project.coverBelow}
+        className="w-full h-auto"
+        sizes="(max-width: 768px) 100vw, 90vw"
+      />
+    </div>
+  );
+
+  // Gallery — masonry, natural ratios, no crop. Exactly three photos sit in
+  // one row on desktop so the last column isn't left empty.
+  const gallery = (
+    <div className={`px-6 md:px-14 ${project.coverBelow ? '' : 'pb-16'} columns-1 ${project.photos.length === 3 ? 'md:columns-3' : 'md:columns-2'} gap-3 md:gap-4 [&>*]:mb-3 md:[&>*]:mb-4`}>
+      {project.photos.map((src, i) => (
+        <Image
+          key={src + i}
+          src={src}
+          alt={`${project.title[lang]} — ${i + 1}`}
+          width={1697}
+          height={2560}
+          priority={project.coverBelow && i === 0}
+          className="w-full h-auto break-inside-avoid"
+          sizes="(max-width: 768px) 100vw, 45vw"
+        />
+      ))}
+    </div>
+  );
+
   return (
     <div
       className="min-h-screen bg-[#110D1C] text-[#F2EDE4]"
@@ -77,33 +111,17 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* Hero cover (natural ratio, no crop) */}
-      <div className="px-6 md:px-14 mb-3 md:mb-4">
-        <Image
-          src={project.cover}
-          alt={project.title[lang]}
-          width={2400}
-          height={1600}
-          priority
-          className="w-full h-auto"
-          sizes="(max-width: 768px) 100vw, 90vw"
-        />
-      </div>
-
-      {/* Gallery — masonry, natural ratios, no crop */}
-      <div className="px-6 md:px-14 pb-16 columns-1 md:columns-2 gap-3 md:gap-4 [&>*]:mb-3 md:[&>*]:mb-4">
-        {project.photos.map((src, i) => (
-          <Image
-            key={src + i}
-            src={src}
-            alt={`${project.title[lang]} — ${i + 1}`}
-            width={1697}
-            height={2560}
-            className="w-full h-auto break-inside-avoid"
-            sizes="(max-width: 768px) 100vw, 45vw"
-          />
-        ))}
-      </div>
+      {project.coverBelow ? (
+        <>
+          {gallery}
+          {hero}
+        </>
+      ) : (
+        <>
+          {hero}
+          {gallery}
+        </>
+      )}
 
       {/* Featured pieces cross-link */}
       {featured.length > 0 && (

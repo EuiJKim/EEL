@@ -12,6 +12,7 @@ export interface Project {
   talent?: string;       // 'CORTIS' — cast/group featured in the shoot, shown in meta line only
   role: { en: string; ko: string }[]; // [{en:'Set Design',ko:'세트 디자인'}, ...]
   cover: string;         // hero image
+  coverBelow?: boolean;  // detail page: show the cover under the gallery instead of above it
   summary?: { en: string; ko: string };
   photos: string[];      // gallery images (rendered as masonry, natural ratio)
   /** IDs of JOURNAL_ENTRIES pieces that appear in this project. */
